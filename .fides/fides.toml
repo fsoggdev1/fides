@@ -33,7 +33,7 @@ ssl = false
 ssl_cert_reqs = "required"
 
 [security]
-cors_origins = [ "http://localhost", "http://localhost:8080", "http://localhost:3000", "http://localhost:3001",]
+cors_origins = [ "http://localhost:3000", "http://localhost:3001", "http://0.0.0.0:3000", "http://0.0.0.0:3001", "http://127.0.0.1:3000", "http://127.0.0.1:3001", "http://10.162.0.9:3000", "http://10.162.0.9:3001", "http://35.234.252.18:3000", "http://35.234.252.18:3001" ]
 encoding = "UTF-8"
 root_username = "root_user"
 root_password = "Testpassword1!"
