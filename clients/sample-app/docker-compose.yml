@@ -5,14 +5,14 @@ services:
     build:
       context: .
     environment:
-      - PORT=3000
+      - PORT=3002
       - FIDES_SAMPLE_APP__DATABASE_HOST=postgres-test
       - FIDES_SAMPLE_APP__DATABASE_PORT=5432
       - FIDES_SAMPLE_APP__DATABASE_USER=postgres
       - FIDES_SAMPLE_APP__DATABASE_PASSWORD=postgres
       - FIDES_SAMPLE_APP__DATABASE_DB=postgres_example
     ports:
-      - 3000:3000
+      - 3002:3002
     depends_on:
       - postgres-test
 
@@ -25,7 +25,7 @@ services:
       timeout: 5s
       retries: 5
     ports:
-      - "5432:5432"
+      - "5433:5432"
     environment:
       POSTGRES_USER: "postgres"
       POSTGRES_PASSWORD: "postgres"
