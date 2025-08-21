@@ -7,6 +7,8 @@
  *          If no property matched the path, it renders the 404 page.
  */
 
+import { headers } from "next/headers";
+
 import HomePage from "~/components/HomePage";
 import LoadServerEnvironmentIntoStores from "~/components/LoadServerEnvironmentIntoStores";
 import PageLayout from "~/components/PageLayout";
@@ -32,9 +34,15 @@ const PropertyPathHomePage = async ({
   searchParams,
 }: PropertyPathHomePageProps) => {
   const { propertyPath } = await params;
+
+  // Get request host for dynamic API URL construction
+  const headersList = await headers();
+  const requestHost = headersList.get("host");
+
   const serverEnvironment = await getPrivacyCenterEnvironmentCached({
     propertyPath: `/${propertyPath}`,
     searchParams,
+    requestHost: requestHost || undefined,
   });
   const isPropertyFoundForPath = !!serverEnvironment.property;
 

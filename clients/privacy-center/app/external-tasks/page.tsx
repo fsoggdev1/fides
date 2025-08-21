@@ -1,6 +1,7 @@
 "use server";
 
 import { Metadata } from "next";
+import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 
 import getPrivacyCenterEnvironmentCached from "~/app/server-utils/getPrivacyCenterEnvironment";
@@ -40,8 +41,13 @@ const ExternalTasksPage = async ({
     notFound();
   }
 
+  // Get request host for dynamic API URL construction
+  const headersList = await headers();
+  const requestHost = headersList.get("host");
+
   const serverEnvironment = await getPrivacyCenterEnvironmentCached({
     searchParams,
+    requestHost: requestHost || undefined,
   });
 
   return (

@@ -1,5 +1,7 @@
 "use server";
 
+import { headers } from "next/headers";
+
 import {
   getPageMetadata,
   getPrivacyCenterEnvironmentCached,
@@ -19,8 +21,13 @@ export const generateMetadata = getPageMetadata;
  * @returns The rendered home page.
  */
 const Home = async ({ searchParams }: { searchParams: NextSearchParams }) => {
+  // Get request host for dynamic API URL construction
+  const headersList = await headers();
+  const requestHost = headersList.get("host");
+
   const serverEnvironment = await getPrivacyCenterEnvironmentCached({
     searchParams,
+    requestHost: requestHost || undefined,
   });
 
   return (
