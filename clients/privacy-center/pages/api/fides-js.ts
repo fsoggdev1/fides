@@ -148,6 +148,13 @@ export default async function handler(
 
   const fidesString = environment.settings.FIDES_STRING;
 
+  // Dynamically construct FIDES_API_URL based on request host
+  const requestHost = req.headers.host;
+  const hostname = requestHost ? requestHost.split(':')[0] : null; // Extract hostname without port
+  const dynamicFidesApiUrl = hostname && !process.env.FIDES_PRIVACY_CENTER__FIDES_API_URL
+    ? `http://${hostname}:8080/api/v1`
+    : environment.settings.FIDES_API_URL;
+
   let geolocation: UserGeolocation | null;
   let propertyId: string | undefined;
 
@@ -316,7 +323,7 @@ export default async function handler(
       overlayParentId: environment.settings.OVERLAY_PARENT_ID,
       modalLinkId: environment.settings.MODAL_LINK_ID,
       privacyCenterUrl: environment.settings.PRIVACY_CENTER_URL,
-      fidesApiUrl: environment.settings.FIDES_API_URL,
+      fidesApiUrl: dynamicFidesApiUrl,
       tcfEnabled,
       gppEnabled,
       fidesEmbed: environment.settings.FIDES_EMBED,

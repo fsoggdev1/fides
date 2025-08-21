@@ -26,10 +26,12 @@ const getPrivacyCenterEnvironment = async ({
   propertyPath,
   searchParams,
   skipGeolocation,
+  requestHost,
 }: {
   propertyPath?: string;
   searchParams?: NextSearchParams;
   skipGeolocation?: boolean;
+  requestHost?: string;
 } = {}): Promise<PrivacyCenterEnvironment> => {
   const envVariables = loadEnvironmentVariables();
   const log = createLogger();
@@ -67,8 +69,8 @@ const getPrivacyCenterEnvironment = async ({
     property?.stylesheet ||
     (await loadStylesFromFile(envVariables.CONFIG_CSS_URL));
 
-  // Get client settings from env variables
-  const settings = getClientSettings();
+  // Get client settings from env variables, passing request host for dynamic API URL
+  const settings = getClientSettings(requestHost);
 
   return {
     settings,

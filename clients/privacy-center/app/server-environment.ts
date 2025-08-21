@@ -302,13 +302,21 @@ export const getFidesApiUrl = () => {
 /**
  * Returns the env variables that should be shared with the client
  */
-export const getClientSettings = (): PrivacyCenterClientSettings => {
+export const getClientSettings = (requestHost?: string): PrivacyCenterClientSettings => {
   // Load environment variables
   const settings = loadEnvironmentVariables();
 
+  // Dynamically construct FIDES_API_URL based on request host if available
+  let fidesApiUrl = settings.FIDES_API_URL;
+  if (requestHost && !process.env.FIDES_PRIVACY_CENTER__FIDES_API_URL) {
+    // Only use dynamic host if no explicit FIDES_API_URL is set via environment variable
+    const hostname = requestHost.split(':')[0]; // Extract hostname without port
+    fidesApiUrl = `http://${hostname}:8080/api/v1`;
+  }
+
   // Load client settings (ensuring we only pass-along settings that are safe for the client)
   const clientSettings: PrivacyCenterClientSettings = {
-    FIDES_API_URL: settings.FIDES_API_URL,
+    FIDES_API_URL: fidesApiUrl,
     DEBUG: settings.DEBUG,
     IS_OVERLAY_ENABLED: settings.IS_OVERLAY_ENABLED,
     IS_PREFETCH_ENABLED: settings.IS_PREFETCH_ENABLED,
