@@ -224,26 +224,49 @@ export const saveFidesCookie = (
     encodedCookie = base64_encode(encodedCookie);
   }
 
-  const hostnameParts = window.location.hostname.split(".");
-  let topViableDomain = "";
-  for (let i = 1; i <= hostnameParts.length; i += 1) {
-    // This loop guarantees to get the top-level hostname because that's the smallest one browsers will let you set cookies in. We test a given suffix for whether we are able to set cookies, if not we try the next suffix until we find the one that works.
-    topViableDomain = hostnameParts.slice(-i).join(".");
+  const hostname = window.location.hostname;
+
+  // Check if hostname is an IP address (IPv4 pattern)
+  const isIPAddress = /^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(hostname);
+
+  if (isIPAddress) {
+    // For IP addresses, don't set explicit domain - let browser use current hostname
     const c = cookies.set(CONSENT_COOKIE_NAME, encodedCookie, {
-      // An explicit path ensures this is always set to the entire domain.
       path: "/",
-      // An explicit domain allows subdomains to access the cookie.
-      domain: topViableDomain,
       expires: CONSENT_COOKIE_MAX_AGE_DAYS,
     });
     if (c) {
       const savedCookie = getFidesConsentCookie();
-      // If it's a new cookie, then checking for an existing cookie would be enough. But, if the cookie is being updated then we need to also check if the updatedAt is the same. Otherwise, we would be breaking on the TLD (eg. .com) here.
       if (
         savedCookie &&
         savedCookie.fides_meta.updatedAt === cookie.fides_meta.updatedAt
       ) {
-        break;
+        return;
+      }
+    }
+  } else {
+    // For domain names, use the existing logic to find top viable domain
+    const hostnameParts = hostname.split(".");
+    let topViableDomain = "";
+    for (let i = 1; i <= hostnameParts.length; i += 1) {
+      // This loop guarantees to get the top-level hostname because that's the smallest one browsers will let you set cookies in. We test a given suffix for whether we are able to set cookies, if not we try the next suffix until we find the one that works.
+      topViableDomain = hostnameParts.slice(-i).join(".");
+      const c = cookies.set(CONSENT_COOKIE_NAME, encodedCookie, {
+        // An explicit path ensures this is always set to the entire domain.
+        path: "/",
+        // An explicit domain allows subdomains to access the cookie.
+        domain: topViableDomain,
+        expires: CONSENT_COOKIE_MAX_AGE_DAYS,
+      });
+      if (c) {
+        const savedCookie = getFidesConsentCookie();
+        // If it's a new cookie, then checking for an existing cookie would be enough. But, if the cookie is being updated then we need to also check if the updatedAt is the same. Otherwise, we would be breaking on the TLD (eg. .com) here.
+        if (
+          savedCookie &&
+          savedCookie.fides_meta.updatedAt === cookie.fides_meta.updatedAt
+        ) {
+          break;
+        }
       }
     }
   }
