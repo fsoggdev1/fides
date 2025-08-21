@@ -1,10 +1,11 @@
 .home {
   font-family: "Inter", sans-serif;
-  color: #171923;
+  color: #ffffff;
   font-size: 14px;
   display: flex;
   flex-direction: column;
   height: 100%;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
 }
 
 .main {
@@ -30,19 +31,31 @@
 }
 
 .product {
-  border: 1px solid #cbd5e0;
-  border-radius: 8px;
-  padding: 16px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  padding: 20px;
   width: 232px;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+  color: #ffffff;
 
   &:hover {
+    transform: translateY(-5px) scale(1.02);
+    background: rgba(255, 255, 255, 0.25);
     box-shadow:
-      0px 20px 25px -5px rgba(0, 0, 0, 0.1),
-      0px 10px 10px -5px rgba(0, 0, 0, 0.04);
+      0 20px 40px rgba(0, 0, 0, 0.2),
+      0 0 20px rgba(64, 224, 208, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.3);
   }
 
   img {
-    margin-bottom: 8px;
+    margin-bottom: 12px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
   }
 
   @media screen and (max-width: 768px) {
@@ -84,18 +97,28 @@
   flex-direction: row;
   align-items: center;
   justify-content: center;
-  color: #5b301d;
+  color: #ffffff;
   font-weight: 500;
   font-size: 16px;
   margin-top: 70px;
-  background-color: #faf7f6;
+  background: rgba(0, 119, 190, 0.3);
+  backdrop-filter: blur(15px);
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
   padding-top: 2em;
   padding-bottom: 2em;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
 
   a,
   a:visited,
   a:hover {
-    color: #5b301d;
+    color: #87ceeb;
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+
+  a:hover {
+    color: #40e0d0;
+    text-shadow: 0 0 10px rgba(64, 224, 208, 0.5);
   }
 
   @media screen and (max-width: 768px) {
@@ -107,15 +130,25 @@
 
 .modalLink {
   margin-left: 1em;
-  background: none;
-  border: none;
-  padding: 0;
-  color: #5b301d;
-  text-decoration: underline;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 25px;
+  padding: 8px 16px;
+  color: #ffffff;
+  text-decoration: none;
   cursor: pointer;
   font-family: "Inter", sans-serif;
   font-weight: 500;
   font-size: 16px;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  }
 }
 
 .select {
